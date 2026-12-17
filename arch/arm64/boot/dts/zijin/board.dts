@@ -1,0 +1,37 @@
+/dts-v1/;
+
+// Xiaomi Civi 1S (zijin). Started by tools/boards.py new from zijin.dts.
+// Every value here is to be checked against the device before it is relied on (Documentation/porting.md).
+/ {
+	name = "zijin";
+	description = "Xiaomi Civi 1S (zijin)";
+	soc = "sm7325";
+
+	// Nothing yet: a feature is listed once its driver has been seen to work on this board
+	// (Documentation/porting.md goes through them in the order to try).
+	features = <>;
+
+	// The panel (first guess from DTBO; one of 19 — real one needs msm_drm.dsi_display0 from bootargs)
+	backlight {
+		type = "soft";
+	};
+
+	// The PMIC's RTC (PMK8350) — read once at boot; SPMI slave << 8 | the high byte of the RTC_RW block.
+	rtc {
+		peripheral = <0x061>;
+		name = "the PMK8350's RTC";
+	};
+
+	// The flashlight LED on the PMIC (PMK8350C): flash LED module and that PMIC's temperature alarm.
+	torch {
+		flash = <0x2ee>;
+		alarm = <0x20a>;
+	};
+
+	// Touch controller — interrupt and reset from the DTBO overlay (match redwood's Goodix pins).
+	// The serial engine, clocks, votes and supplies need the phone's own Android tree.
+	// touch {
+		// interrupt = <81>;
+		// reset = <105>;
+	// };
+};
