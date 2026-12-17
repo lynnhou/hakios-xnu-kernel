@@ -1,0 +1,27 @@
+{
+  "codename": "zijin",
+  "vendor": "xiaomi",
+  "title": "Xiaomi Civi 1S",
+  "product": "hakios_zijin",
+  "soc": "sm7325",
+  "soc_family": "sm7xxx",
+  "gpu": "Adreno 642L",
+  "cpus": 8,
+  "framebuffer": "0xE1000000",
+  "display": { "width": 1080, "height": 2400 },
+  "default_defconfig": "phone_arcturus",
+  "boot": {
+    "fastboot_product": "zijin",
+    "header_version": 3,
+    "page": 4096,
+    "ab": true,
+    "dynamic_partitions": true
+  },
+  "bootargs": [
+    "bootcpu=7", "cpufreq=1", "ddr=2", "touchscreen=1", "buttons=1", "battery=1",
+    "backlight=2", "wifi=0", "adsp=1", "sensors=1", "bt=2", "ufs_native=1",
+    "speaker_probe=0", "sound=0", "cam=0", "cam_stream_test=0",
+    "launchd_unsecure_cache=1", "loader_return_after=0", "arcturus=1"
+  ],
+  "apple": { "name": "iPhone 11", "model": "iPhone12,1", "system": "Darwin", "build": "24B119" }
+}
